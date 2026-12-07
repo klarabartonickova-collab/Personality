@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personality Traits – English Practice</title>
+<style>
+:root {
+  --ink:#202b3c;
+  --muted:#64748b;
+  --paper:#f5f7fb;
+  --card:#fff;
+  --line:#dce3ee;
+  --blue:#315c9b;
+  --blue2:#eaf1fc;
+  --green:#287653;
+  --greenbg:#eaf6ef;
+  --red:#a64b4b;
+  --redbg:#fff0ef;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.5 system-ui,sans-serif;
+}
+header {
+  background:linear-gradient(120deg,#203b63,#416da7);
+  color:white;
+  padding:34px 20px 30px;
+}
+.wrap {max-width:1100px;margin:auto;padding:0 20px}
+h1 {font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 7px}
+header p {margin:0;color:#e4edfa}
+main {padding:24px 0 60px}
+.tabs {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+button {
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 15px;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+  cursor:pointer;
+}
+button:hover {border-color:var(--blue)}
+.tab.active {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+.panel {display:none}
+.panel.active {display:block}
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 4px 16px #23344b0a;
+}
+h2 {font-size:1.35rem;margin:0 0 8px}
+h3 {font-size:1.05rem;margin:0 0 10px}
+.muted {color:var(--muted)}
+.question {font-size:1.2rem;font-weight:650;margin:10px 0 14px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px;
+}
+textarea,input[type=search] {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  font:inherit;
+}
+textarea {min-height:110px;resize:vertical}
+input[type=search] {margin:10px 0 14px}
+.wordlist {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:8px;
+}
+.word {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  cursor:pointer;
+  text-align:left;
+  width:100%;
+}
+.word:hover,.word.selected {
+  border-color:var(--blue);
+  background:var(--blue2);
+}
+.word input {accent-color:var(--blue)}
+.en {font-weight:650}
+.cz {
+  color:var(--muted);
+  font-size:.92rem;
+  margin-left:auto;
+  text-align:right;
+}
+.pill {
+  display:inline-block;
+  border-radius:20px;
+  padding:3px 9px;
+  font-size:.8rem;
+  background:var(--blue2);
+  color:var(--blue);
+  margin:3px;
+}
+.actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.primary {background:var(--blue);color:#fff;border-color:var(--blue)}
+.output {
+  padding:12px;
+  background:#f8fafc;
+  border:1px dashed #cbd5e1;
+  border-radius:10px;
+  min-height:44px;
+}
+.small {font-size:.9rem}
+.count {font-variant-numeric:tabular-nums;color:var(--muted)}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:10px 20px 30px;
+}
+@media(max-width:600px) {
+  .card {padding:16px}
+  .cz {font-size:.85rem}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<h1>Personality Traits</h1>
+<p>Build your vocabulary, choose the right qualities and talk about personality in English.</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<nav class="tabs">
+<button class="tab active" data-tab="questions">Speaking questions</button>
+<button class="tab" data-tab="vocabulary">Vocabulary</button>
+<button class="tab" data-tab="challenge">Quick challenge</button>
+</nav>
+
+<!-- SPEAKING QUESTIONS -->
+<section id="questions" class="panel active">
+
+<div class="card">
+<h2>1. Think and choose</h2>
+<p class="muted">
+Select the traits that best answer each question.
+You can choose as many as you like.
+</p>
+
+<div id="questionAreas" class="grid"></div>
+
+<div class="actions">
+<button class="primary" id="showSummary">Show my choices</button>
+<button id="clearQuestions">Clear selections</button>
+</div>
+
+<div id="summary" class="output" aria-live="polite">
+Your selected traits will appear here.
+</div>
+</div>
+
+<div class="card">
+<h2>2. Develop your answer</h2>
+<p class="muted">Use these sentence structures:</p>
+
+<ul>
+<li><b>In my opinion,</b> a doctor / teacher should be …</li>
+<li><b>The most important qualities are</b> … because …</li>
+<li><b>I would like to develop</b> … because …</li>
+<li><b>I sometimes tend to be</b> …, so I would like to become more …</li>
+</ul>
+
+<textarea id="answer" placeholder="Write your answer here, or use these prompts to speak..."></textarea>
+
+<div class="actions">
+<button id="copyAnswer" class="primary">Copy my answer</button>
+<button id="clearAnswer">Clear text</button>
+<span id="copyStatus" class="small muted"></span>
+</div>
+</div>
+
+</section>
+
+<!-- VOCABULARY -->
+<section id="vocabulary" class="panel">
+
+<div class="card">
+<h2>Personality vocabulary</h2>
+
+<p class="muted">
+Search in English or Czech. Select a word to mark it as learned.
+</p>
+
+<input id="search" type="search" placeholder="Search a word or translation…">
+
+<div class="actions">
+<button class="tab active" data-filter="all">All</button>
+<button class="tab" data-filter="positive">Positive</button>
+<button class="tab" data-filter="negative">Negative</button>
+<button class="tab" data-filter="learned">Learned</button>
+</div>
+
+<div id="vocabList" class="wordlist"></div>
+<p class="count" id="vocabCount"></p>
+</div>
+
+</section>
+
+<!-- QUICK CHALLENGE -->
+<section id="challenge" class="panel">
+
+<div class="card">
+<h2>Quick challenge</h2>
+<p class="muted">
+Test whether you remember the meaning of a personality trait.
+</p>
+
+<div class="question" id="challengeWord">
+Press "New word" to begin.
+</div>
+
+<div class="actions">
+<button class="primary" id="reveal">Show Czech meaning</button>
+<button id="newWord">New word</button>
+</div>
+
+<div class="output" id="challengeMeaning">
+The translation will appear here.
+</div>
+
+<div class="actions">
+<button id="markLearned">I know this word</button>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>English practice · Personality traits</footer>
+
+<script>
+
+const traits = [
+
+["Decisive","rozhodný","positive"],
+["Reliable","spolehlivý","positive"],
+["Obedient","poslušný","positive"],
+["Honest","čestný","positive"],
+["Joyful","radostný","positive"],
+["Well-behaved","slušný, správný","positive"],
+["Modest","skromný","positive"],
+["Agreeable","příjemný","positive"],
+["Fearless","nebojácný","positive"],
+["Quiet","tichý, klidný","positive"],
+["Tolerant","tolerantní","positive"],
+["Understanding","chápavý","positive"],
+["Hardworking","pilný, pracovitý","positive"],
+["Kind","milý, vlídný","positive"],
+["Optimistic","optimistický","positive"],
+["Clever","chytrý","positive"],
+["Fair","spravedlivý","positive"],
+["Nice","hodný, milý","positive"],
+["Polite","zdvořilý","positive"],
+["Friendly","přátelský","positive"],
+["Funny","zábavný","positive"],
+["Patient","trpělivý","positive"],
+["Helpful","vstřícný","positive"],
+["Responsible","odpovědný","positive"],
+["Serious","seriózní, vážný","positive"],
+["Sociable","společenský","positive"],
+["Ambitious","ctižádostivý","positive"],
+["Cheerful","veselý, radostný","positive"],
+["Fit","zdatný","positive"],
+["Grateful","vděčný","positive"],
+["Generous","velkorysý","positive"],
+["Self-assured","sebejistý","positive"],
+["Open-minded","otevřený, tolerantní","positive"],
+["Laid-back","uvolněný, klidný","positive"],
+["Strong-willed","odhodlaný","positive"],
+["Easy-going","bezstarostný, pohodový","positive"],
+["Level-headed","vyrovnaný, rozumný","positive"],
+["Considerate","ohleduplný, taktní","positive"],
+["Self-confident","sebevědomý","positive"],
+
+["Indecisive","nerozhodný","negative"],
+["Unreliable","nespolehlivý","negative"],
+["Disobedient","neposlušný","negative"],
+["Dishonest","nečestný","negative"],
+["Narrow-minded","omezený, úzkoprsý","negative"],
+["Naughty","zlobivý, nezbedný","negative"],
+["Conceited","domýšlivý","negative"],
+["Moody","náladový","negative"],
+["Shy","plachý, stydlivý","negative"],
+["Talkative","upovídaný","negative"],
+["Intolerant","netolerantní","negative"],
+["Stubborn","tvrdohlavý, neústupný","negative"],
+["Lazy","líný","negative"],
+["Unkind","nevlídný, nepřívětivý","negative"],
+["Pessimistic","pesimistický","negative"],
+["Silly","pošetilý, hloupý","negative"],
+["Stupid","hloupý","negative"],
+["Unfair","nespravedlivý","negative"],
+["Terrible","strašný, hrozný","negative"],
+["Rude","hrubý, nezdvořilý","negative"],
+["Childish","dětinský","negative"],
+["Unfriendly","nepřátelský","negative"],
+["Boring","nudný","negative"],
+["Impatient","netrpělivý","negative"],
+["Reserved","uzavřený, rezervovaný","negative"],
+["Greedy","nenasytný, chtivý","negative"],
+["Phobic","úzkostný, mající fobii","negative"],
+["Mean","zlomyslný, lakomý","negative"],
+["Quarrelsome","hádavý","negative"],
+["Always worried","přehnaně ustaraný","negative"],
+["Bossy","panovačný","negative"],
+["Strict","přísný","negative"],
+["Impolite","neslušný, nezdvořilý","negative"],
+["Self-centred","sebestředný","negative"],
+["Big-headed","namyšlený","negative"],
+["Bad-tempered","popudlivý, vznětlivý","negative"],
+["Absent-minded","roztržitý, zapomnětlivý","negative"],
+["Clumsy","nešikovný, nemotorný","negative"],
+["Self-conscious","nejistý, rozpačitý","negative"]
+
+];
+
+const questions = [
+["What kind of personality should a doctor have?","doctor"],
+["What traits would you like to develop?","develop"],
+["What kind of personality should a teacher have?","teacher"],
+["Which of your personality traits would you like to lose?","lose"]
+];
+
+const selected = {
+doctor:new Set(),
+develop:new Set(),
+teacher:new Set(),
+lose:new Set()
+};
+
+const learned = new Set();
+
+let filter = "all";
+let current = null;
+
+const $ = s => document.querySelector(s);
+
+// CREATE QUESTION LISTS
+
+function renderQuestions() {
+
+document.getElementById("questionAreas").innerHTML =
+questions.map(([q,id]) => `
+<div>
+<div class="question">${q}</div>
+<div class="small muted">Choose from the vocabulary below:</div>
+<div id="pick-${id}" class="wordlist" style="grid-template-columns:1fr"></div>
+</div>
+`).join("");
+
+questions.forEach(([q,id]) => {
+
+document.getElementById(`pick-${id}`).innerHTML =
+traits.map(t => `
+<label class="word ${selected[id].has(t[0])?'selected':''}">
+<input type="checkbox"
+data-q="${id}"
+value="${t[0]}"
+${selected[id].has(t[0])?'checked':''}>
+<span class="en">${t[0]}</span>
+<span class="cz">${t[1]}</span>
+</label>
+`).join("");
+
+});
+
+}
+
+// VOCABULARY
+
+function renderVocab() {
+
+const term = $("#search").value.trim().toLowerCase();
+
+const filtered = traits.filter(t =>
+(filter === "all" ||
+filter === t[2] ||
+(filter === "learned" && learned.has(t[0]))) &&
+(!term ||
+t[0].toLowerCase().includes(term) ||
+t[1].toLowerCase().includes(term))
+);
+
+$("#vocabList").innerHTML = filtered.map(t => `
+<button class="word ${learned.has(t[0])?'selected':''}"
+data-word="${t[0]}">
+<span>${learned.has(t[0])?'✓':'○'}</span>
+<span class="en">${t[0]}</span>
+<span class="cz">${t[1]}</span>
+</button>
+`).join("") || "<p>No matching words.</p>";
+
+$("#vocabCount").textContent =
+`Showing ${filtered.length} of ${traits.length} words · ${learned.size} marked as learned`;
+
+}
+
+// INTERACTIONS
+
+document.addEventListener("change",e => {
+
+if(e.target.matches("[data-q]")) {
+
+const q = e.target.dataset.q;
+
+e.target.checked
+? selected[q].add(e.target.value)
+: selected[q].delete(e.target.value);
+
+e.target.closest(".word").classList.toggle("selected",e.target.checked);
+
+}
+
+});
+
+document.addEventListener("click",e => {
+
+const tab = e.target.closest("[data-tab]");
+
+if(tab) {
+
+document.querySelectorAll(".tab[data-tab]")
+.forEach(x => x.classList.toggle("active",x === tab));
+
+document.querySelectorAll(".panel")
+.forEach(x => x.classList.toggle("active",x.id === tab.dataset.tab));
+
+}
+
+const f = e.target.closest("[data-filter]");
+
+if(f) {
+
+filter = f.dataset.filter;
+
+document.querySelectorAll("[data-filter]")
+.forEach(x => x.classList.toggle("active",x === f));
+
+renderVocab();
+
+}
+
+const w = e.target.closest("[data-word]");
+
+if(w) {
+
+const word = w.dataset.word;
+
+learned.has(word)
+? learned.delete(word)
+: learned.add(word);
+
+renderVocab();
+
+}
+
+});
+
+// DISPLAY SELECTED TRAITS
+
+$("#showSummary").onclick = () => {
+
+$("#summary").innerHTML = questions.map(([q,id]) => `
+<p>
+<b>${q}</b><br>
+${[...selected[id]].map(w => {
+
+const t = traits.find(x => x[0] === w);
+
+return `<span class="pill">${w} – ${t[1]}</span>`;
+
+}).join(" ") || '<span class="muted">No traits selected.</span>'}
+</p>
+`).join("");
+
+};
+
+// CLEAR SELECTIONS
+
+$("#clearQuestions").onclick = () => {
+
+questions.forEach(([,id]) => selected[id].clear());
+
+renderQuestions();
+
+$("#summary").textContent = "Your selections have been cleared.";
+
+};
+
+// SEARCH
+
+$("#search").addEventListener("input",renderVocab);
+
+// ANSWER AREA
+
+$("#clearAnswer").onclick = () => {
+$("#answer").value = "";
+$("#copyStatus").textContent = "";
+};
+
+$("#copyAnswer").onclick = async () => {
+
+try {
+
+await navigator.clipboard.writeText($("#answer").value);
+
+$("#copyStatus").textContent = "Copied.";
+
+} catch(e) {
+
+$("#copyStatus").textContent =
+"Copy is not available in this browser.";
+
+}
+
+};
+
+// QUICK CHALLENGE
+
+function newChallenge() {
+
+current = traits[Math.floor(Math.random() * traits.length)];
+
+$("#challengeWord").textContent = current[0];
+
+$("#challengeMeaning").textContent =
+"Try to remember the Czech meaning, then reveal it.";
+
+$("#markLearned").disabled = false;
+
+}
+
+$("#newWord").onclick = newChallenge;
+
+$("#reveal").onclick = () => {
+
+$("#challengeMeaning").textContent =
+current ? current[1] : "Press New word to begin.";
+
+};
+
+$("#markLearned").onclick = () => {
+
+if(current) {
+
+learned.add(current[0]);
+
+$("#challengeMeaning").textContent =
+`${current[0]} marked as learned.`;
+
+$("#markLearned").disabled = true;
+
+}
+
+};
+
+// INITIALIZE
+
+renderQuestions();
+renderVocab();
+newChallenge();
+
+</script>
+</body>
+</html>
